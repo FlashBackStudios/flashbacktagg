@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashback Tag Revived | Merry Christmas</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="overlay" onclick="startSite()">
+        <div class="overlay-content">
+            <h1>FLASHBACK TAG REVIVED</h1>
+            <p>Click to Enter the Christmas Galaxy</p>
+            <div class="hat-icon">🎅</div>
+        </div>
+    </div>
+
+    <div id="galaxy-bg"></div>
+    <div id="snow-canvas"></div>
+
+    <audio id="xmas-music" loop>
+        <source src="Wham! - Last Christmas (Lyrics).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="live-counter">
+        <span class="online-dot"></span> <span id="user-count">124</span> Online Now
+    </div>
+
+    <nav class="navbar">
+        <div class="logo" id="admin-trigger">FLASHBACK TAG</div>
+        <div class="nav-links">
+            <button onclick="switchTab('home')">Home</button>
+            <button onclick="switchTab('trailer')">Trailer</button>
+            <button onclick="switchTab('download')">Download</button>
+            <button onclick="switchTab('chat')">Chat</button>
+        </div>
+        <a href="https://discord.gg/flashbacktagg" target="_blank" class="discord-btn">Discord</a>
+    </nav>
+
+    <main>
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="gorilla-santa">
+                    <div class="santa-hat"></div>
+                    <div class="gorilla-head">
+                        <div class="evil-eyes"></div>
+                    </div>
+                </div>
+                <h2>MERRY CHRISTMAS 2025</h2>
+                <p>The nostalgia of VR tag, brought back to life.</p>
+            </div>
+        </section>
+
+        <section id="trailer" class="page">
+            <div class="glass-box">
+                <h2>Game Trailer</h2>
+                <video id="main-video" controls src="videoplayback.mp4"></video>
+                <div id="admin-panel" class="hidden">
+                    <p>Developer Only: Upload Clip</p>
+                    <input type="file" id="video-input" accept="video/mp4">
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="page">
+            <div class="glass-box">
+                <h2>Play Flashback Tag</h2>
+                <p>Version: 2.5.0 (Christmas Update)</p>
+                <button class="dl-button">DOWNLOAD .APK (Quest)</button>
+                <button class="dl-button gold">DOWNLOAD PCVR</button>
+            </div>
+        </section>
+
+        <section id="chat" class="page">
+            <div class="chat-container">
+                <div id="chat-display"></div>
+                <div class="chat-controls">
+                    <input type="text" id="chat-user" placeholder="Name" maxlength="12">
+                    <input type="text" id="chat-input" placeholder="Message...">
+                    <button onclick="sendMsg()">Send</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

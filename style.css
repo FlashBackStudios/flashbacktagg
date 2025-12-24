@@ -1,0 +1,64 @@
+:root {
+    --purple: #3a0078;
+    --gold: #FFD700;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #0d001a;
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    /* CUSTOM GOLD CROSS CURSOR */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%23FFD700"><path d="M10.5 2h3v6h6v3h-6v11h-3v-11h-6v-3h6z"/></svg>') 16 16, auto;
+}
+
+#overlay {
+    position: fixed; inset: 0; background: black; z-index: 9999;
+    display: flex; justify-content: center; align-items: center; text-align: center;
+}
+
+#galaxy-bg {
+    position: fixed; inset: 0; z-index: -2;
+    background: radial-gradient(circle at center, var(--purple) 0%, #000 100%);
+}
+
+.star { position: absolute; background: white; border-radius: 50%; }
+.snowflake { position: absolute; color: white; top: -20px; animation: fall linear infinite; z-index: -1; }
+
+.live-counter {
+    position: fixed; top: 90px; right: 20px; background: rgba(0,0,0,0.7);
+    padding: 8px 15px; border-radius: 20px; border: 1px solid var(--gold); font-size: 0.9rem; z-index: 100;
+}
+.online-dot { height: 8px; width: 8px; background: #00ff00; border-radius: 50%; display: inline-block; margin-right: 5px; box-shadow: 0 0 8px #00ff00; }
+
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; background: rgba(255,255,255,0.05); backdrop-filter: blur(15px); border-bottom: 1px solid var(--purple); }
+.logo { font-family: 'Orbitron'; color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+.nav-links button { background: none; border: none; color: white; font-family: 'Orbitron'; margin: 0 10px; cursor: inherit; font-size: 1rem; }
+.nav-links button:hover { color: var(--gold); }
+
+.discord-btn { background: #5865F2; padding: 10px 20px; border-radius: 5px; text-decoration: none; color: white; font-weight: bold; }
+
+/* GORILLA SANTA */
+.gorilla-santa { width: 120px; height: 120px; background: #333; margin: 0 auto 20px; border-radius: 30%; position: relative; border: 2px solid #444; }
+.santa-hat { width: 60px; height: 35px; background: red; position: absolute; top: -25px; left: 30px; border-radius: 50% 50% 0 0; border-bottom: 5px solid white; }
+.evil-eyes { display: flex; justify-content: space-around; padding-top: 40px; }
+.evil-eyes::before, .evil-eyes::after { content: ''; width: 12px; height: 12px; background: red; border-radius: 50%; box-shadow: 0 0 12px red; }
+
+.glass-box { background: rgba(0,0,0,0.8); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); max-width: 600px; margin: 40px auto; text-align: center; }
+.dl-button { width: 100%; padding: 15px; margin: 10px 0; background: red; color: white; border: none; font-weight: bold; border-radius: 10px; }
+.dl-button.gold { background: var(--gold); color: black; }
+
+/* CHAT */
+.chat-container { width: 450px; margin: auto; background: rgba(0,0,0,0.8); padding: 20px; border-radius: 10px; }
+#chat-display { height: 250px; overflow-y: auto; text-align: left; border-bottom: 1px solid #333; margin-bottom: 10px; }
+.chat-controls { display: flex; gap: 5px; }
+#chat-user { width: 70px; background: #222; color: white; border: 1px solid #444; }
+#chat-input { flex-grow: 1; background: #222; color: white; border: 1px solid #444; }
+
+.page { display: none; padding-top: 80px; text-align: center; }
+.page.active { display: block; animation: fadeIn 0.5s; }
+@keyframes fall { to { transform: translateY(110vh); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.hidden { display: none; }
